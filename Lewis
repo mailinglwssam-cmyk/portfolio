@@ -1,0 +1,302 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Mail, Phone, MapPin, Download, Linkedin, Twitter, Instagram, Globe, Target, BarChart3, Award, CheckCircle2 } from "lucide-react";
+
+// --- Simple UI primitives (styled with Tailwind) ---
+const Container = ({ children }) => (
+  <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">{children}</div>
+);
+
+const Section = ({ id, title, eyebrow, children }) => (
+  <section id={id} className="py-14 sm:py-16 lg:py-20">
+    <Container>
+      <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="mb-8">
+        {eyebrow && <p className="text-sm font-semibold tracking-widest text-indigo-500 uppercase">{eyebrow}</p>}
+        <h2 className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900">{title}</h2>
+      </motion.div>
+      {children}
+    </Container>
+  </section>
+);
+
+const Pill = ({ children }) => (
+  <span className="inline-flex items-center rounded-full border border-slate-200 px-3 py-1 text-sm text-slate-700 bg-white shadow-sm">{children}</span>
+);
+
+const Stat = ({ label, value }) => (
+  <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
+    <p className="text-3xl font-extrabold text-slate-900">{value}</p>
+    <p className="mt-1 text-sm text-slate-600">{label}</p>
+  </div>
+);
+
+const Card = ({ children }) => (
+  <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-100">{children}</div>
+);
+
+const Badge = ({ children }) => (
+  <span className="inline-flex items-center rounded-lg bg-slate-900/90 px-2.5 py-1 text-xs font-medium text-white">{children}</span>
+);
+
+const Item = ({ title, children }) => (
+  <div className="space-y-2">
+    <h4 className="font-semibold text-slate-900">{title}</h4>
+    <p className="text-slate-700 text-sm leading-relaxed">{children}</p>
+  </div>
+);
+
+// --- Main Component ---
+export default function PortfolioGeorgeLewis() {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white text-slate-800">
+      <header className="relative overflow-hidden border-b border-slate-200">
+        <Container>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 py-14 lg:py-20 items-center">
+            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="lg:col-span-2">
+              <p className="text-sm font-semibold tracking-widest text-indigo-500 uppercase">Senior Social Media Manager</p>
+              <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold text-slate-900 leading-tight">
+                George M. Lewis
+              </h1>
+              <p className="mt-4 max-w-2xl text-lg text-slate-700">
+                Results-oriented Social Media leader with 6+ years crafting platform-native strategies, building communities, and delivering measurable growth. Currently managing Reddit operations for global brands at Essencemediacom.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Pill><MapPin className="mr-2 h-4 w-4"/>Nairobi, Kenya</Pill>
+                <a className="no-underline" href="tel:+254707080055"><Pill><Phone className="mr-2 h-4 w-4"/>+254 707 080 055</Pill></a>
+                <a className="no-underline" href="mailto:georgelws75@gmail.com"><Pill><Mail className="mr-2 h-4 w-4"/>georgelws75@gmail.com</Pill></a>
+              </div>
+              <div className="mt-6 flex flex-wrap gap-3">
+                {/* Optional socials — replace with your real links */}
+                <a className="group inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 shadow-sm hover:shadow transition" href="#" aria-label="LinkedIn">
+                  <Linkedin className="h-4 w-4"/> LinkedIn
+                </a>
+                <a className="group inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 shadow-sm hover:shadow transition" href="#" aria-label="Instagram">
+                  <Instagram className="h-4 w-4"/> Instagram
+                </a>
+                <a className="group inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 shadow-sm hover:shadow transition" href="#" aria-label="Twitter">
+                  <Twitter className="h-4 w-4"/> Twitter/X
+                </a>
+                <a className="group inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 shadow-sm hover:shadow transition" href="/George_Lewis_SocialMedia_Portfolio.pdf" download>
+                  <Download className="h-4 w-4"/> Download PDF
+                </a>
+              </div>
+            </motion.div>
+
+            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="lg:col-span-1">
+              <div className="grid grid-cols-3 gap-3">
+                <Stat label="Avg. IG Engagement Uplift" value="45–70%"/>
+                <Stat label="Reddit Subreddit Engagement" value="3.5×"/>
+                <Stat label="AMA Sessions Led" value="Multiple"/>
+              </div>
+            </motion.div>
+          </div>
+        </Container>
+      </header>
+
+      {/* About */}
+      <Section id="about" title="About Me" eyebrow="Profile">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-2">
+            <Card>
+              <p className="text-slate-700 leading-relaxed">
+                I craft high-impact digital narratives that feel native to each platform. My core strengths are platform strategy, community building, and data-informed optimization. At Essencemediacom I oversee Reddit content operations for international brands—balancing authenticity and performance.
+              </p>
+            </Card>
+          </div>
+          <div>
+            <Card>
+              <div className="flex items-center gap-2 text-slate-800 font-semibold"><Target className="h-4 w-4"/> Focus</div>
+              <ul className="mt-3 space-y-2 text-sm text-slate-700 list-disc list-inside">
+                <li>Platform‑native content systems</li>
+                <li>Community growth & moderation</li>
+                <li>Paid + organic integration</li>
+                <li>Performance analytics & A/B testing</li>
+              </ul>
+            </Card>
+          </div>
+        </div>
+      </Section>
+
+      {/* Skills */}
+      <Section id="skills" title="Core Strengths & Skills" eyebrow="Capabilities">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          {["Platform Strategy: Reddit, Instagram, Facebook, Pinterest, Twitter", "Campaign Development: Full-funnel, AMAs, UGC, Influencer", "Community Building: Organic growth, subreddit management", "Analytics & Optimization: KPIs, reporting, experiments", "Content Creation: Captions, memes, threads, Reels", "Tools: Reddit Ads, Meta Suite, Hootsuite, Canva, Notion, GA4"].map((t, i) => (
+            <Pill key={i}>{t}</Pill>
+          ))}
+        </div>
+      </Section>
+
+      {/* Platforms Managed */}
+      <Section id="platforms" title="Platforms Managed & Highlights" eyebrow="Experience">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Card>
+            <div className="flex items-center gap-2 mb-2"><Badge>Reddit (Essencemediacom · 2024—Now)</Badge></div>
+            <ul className="list-disc list-inside text-sm text-slate-700 space-y-2">
+              <li>Built native Reddit strategies for international brands</li>
+              <li>3.5× subreddit engagement in <span className="font-semibold">under 3 months</span></li>
+              <li>Led multiple AMA sessions with influencers</li>
+              <li>Launched Reddit Ads for awareness & lead‑gen</li>
+            </ul>
+          </Card>
+          <Card>
+            <div className="flex items-center gap-2 mb-2"><Badge>Instagram (Daraja Plus, Green Forest Foods)</Badge></div>
+            <ul className="list-disc list-inside text-sm text-slate-700 space-y-2">
+              <li>Editorial calendars: Reels, carousels, takeovers</li>
+              <li>Engagement up <span className="font-semibold">45% (Daraja Plus)</span> & <span className="font-semibold">70% (Green Forest Foods)</span> in 6 months</li>
+              <li>Creative briefs and approvals workflow</li>
+            </ul>
+          </Card>
+          <Card>
+            <div className="flex items-center gap-2 mb-2"><Badge>Facebook</Badge></div>
+            <ul className="list-disc list-inside text-sm text-slate-700 space-y-2">
+              <li>Community management & Meta Business campaigns</li>
+              <li>Remarketing with Pixel‑based audiences</li>
+            </ul>
+          </Card>
+        </div>
+      </Section>
+
+      {/* Case Studies */}
+      <Section id="work" title="Campaign Case Studies" eyebrow="Selected Work">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <Card>
+            <div className="flex items-center gap-2 mb-4">
+              <Globe className="h-5 w-5"/>
+              <h3 className="text-lg font-bold">Reddit Brand Rollout — Confidential Global Client</h3>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Item title="Role">Lead Reddit Social Media Manager (Essencemediacom)</Item>
+              <Item title="Objective">Launch authentically into Reddit ecosystem</Item>
+            </div>
+            <div className="mt-4">
+              <h4 className="font-semibold text-slate-900 mb-2">Tactics</h4>
+              <ul className="list-disc list-inside text-sm text-slate-700 space-y-1">
+                <li>Audience profiling via subreddit personas</li>
+                <li>20+ weekly native posts & meme threads</li>
+                <li>Video‑led Reddit Ads integrated to content</li>
+              </ul>
+            </div>
+            <div className="mt-4 grid grid-cols-3 gap-3">
+              <Stat label="Organic post saves" value="↑ 280%"/>
+              <Stat label="Brand mentions" value="5×"/>
+              <Stat label="Lead‑gen CPA vs IG" value="−40%"/>
+            </div>
+          </Card>
+
+          <Card>
+            <div className="flex items-center gap-2 mb-4">
+              <BarChart3 className="h-5 w-5"/>
+              <h3 className="text-lg font-bold">Digital Subscription Drive — Telkom Kenya</h3>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Item title="Role">Customer Engagement & Digital Campaigns</Item>
+              <Item title="Objective">Drive new mobile data subscriptions</Item>
+            </div>
+            <div className="mt-4">
+              <h4 className="font-semibold text-slate-900 mb-2">Tactics</h4>
+              <ul className="list-disc list-inside text-sm text-slate-700 space-y-1">
+                <li>WhatsApp broadcast + Facebook Ads integration</li>
+                <li>Creative aligned to pricing & pain points</li>
+              </ul>
+            </div>
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <Stat label="New subscriptions (weekly)" value="↑ 30%"/>
+              <Stat label="Customer complaints" value="−18%"/>
+            </div>
+          </Card>
+        </div>
+      </Section>
+
+      {/* Testimonials */}
+      <Section id="testimonials" title="Testimonials & Achievements" eyebrow="Social Proof">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Card>
+            <p className="text-slate-700 italic">“George brought structure and creativity to our social strategy. His Reddit and IG content consistently outperformed benchmarks.”</p>
+            <p className="mt-3 text-sm font-semibold text-slate-800">— Former Creative Director, Daraja Plus</p>
+          </Card>
+          <Card>
+            <div className="flex items-center gap-2 mb-2"><Award className="h-5 w-5"/><h4 className="font-semibold">Highlights</h4></div>
+            <ul className="list-disc list-inside text-sm text-slate-700 space-y-1">
+              <li>Scaled international Reddit programs</li>
+              <li>Lifted IG engagement by 45–70% across brands</li>
+              <li>Delivered measurable ROI on paid + organic</li>
+            </ul>
+          </Card>
+          <Card>
+            <div className="flex items-center gap-2 mb-2"><CheckCircle2 className="h-5 w-5"/><h4 className="font-semibold">What I bring</h4></div>
+            <ul className="list-disc list-inside text-sm text-slate-700 space-y-1">
+              <li>Creative + analytical balance</li>
+              <li>Hands‑on content craft</li>
+              <li>Clear reporting and insights</li>
+            </ul>
+          </Card>
+        </div>
+      </Section>
+
+      {/* Certifications */}
+      <Section id="certs" title="Certifications & Learning" eyebrow="Growth">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Card>
+            <ul className="list-disc list-inside text-sm text-slate-700 space-y-1">
+              <li>Certificate in Digital Marketing</li>
+              <li>Hootsuite Social Marketing</li>
+              <li>Reddit Ads Training (Internal — Essencemediacom)</li>
+            </ul>
+          </Card>
+          <Card>
+            <h4 className="font-semibold text-slate-900 mb-2">Currently Learning</h4>
+            <p className="text-sm text-slate-700">German Language (B1 in progress)</p>
+          </Card>
+        </div>
+      </Section>
+
+      {/* Contact */}
+      <Section id="contact" title="Let’s Connect" eyebrow="Contact">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <Card>
+            <p className="text-slate-700">Open to remote or hybrid roles leading social strategy, building global communities, and driving ROI through content & conversation.</p>
+          </Card>
+          <Card>
+            <div className="space-y-3">
+              <a href="mailto:georgelws75@gmail.com" className="group inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 shadow-sm hover:shadow transition">
+                <Mail className="h-4 w-4"/> georgelws75@gmail.com
+              </a>
+              <a href="tel:+254707080055" className="group inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 shadow-sm hover:shadow transition">
+                <Phone className="h-4 w-4"/> +254 707 080 055
+              </a>
+            </div>
+          </Card>
+          <Card>
+            <form action="mailto:georgelws75@gmail.com" method="post" encType="text/plain" className="grid gap-3">
+              <input type="text" name="name" placeholder="Your name" className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"/>
+              <input type="email" name="email" placeholder="Your email" className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"/>
+              <textarea name="message" placeholder="Short message" rows={3} className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"/>
+              <button type="submit" className="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-indigo-700 transition">
+                Send
+              </button>
+            </form>
+          </Card>
+        </div>
+      </Section>
+
+      <footer className="py-10 border-t border-slate-200">
+        <Container>
+          <p className="text-center text-sm text-slate-500">© {new Date().getFullYear()} George M. Lewis · Social Media Manager</p>
+        </Container>
+      </footer>
+
+      {/* JSON-LD for richer search previews */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: "George M. Lewis",
+        jobTitle: "Senior Social Media Manager",
+        email: "mailto:georgelws75@gmail.com",
+        telephone: "+254707080055",
+        address: { "@type": "PostalAddress", addressLocality: "Nairobi", addressCountry: "KE" },
+        sameAs: ["https://linkedin.com/in/", "https://instagram.com/", "https://x.com/"],
+        knowsAbout: ["Reddit Marketing", "Instagram Strategy", "Community Building", "Digital Advertising"],
+      }) }} />
+    </div>
+  );
+}
